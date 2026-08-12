@@ -91,12 +91,12 @@ namespace TryNextPost.Infrastructure.Service
                 await _otpRepository.SaveChangesAsync();
 
                 
-                var data1 = new SellerKYC
+                var data1 = new SellerKYCDetails
                 {
                     SellerId = sellerId,
-                    AadharLast4Digit = dto.AadhaarNumber.Substring(dto.AadhaarNumber.Length - 4),
-                    AadharVerified = KycStatus.Pending.ToString(),
-                    KYCStatus = KycStatus.Pending.ToString(),
+                    //AadharLast4Digit = dto.AadhaarNumber.Substring(dto.AadhaarNumber.Length - 4),
+                    //AadharVerified = KycStatus.Pending.ToString(),
+                    //KYCStatus = KycStatus.Pending.ToString(),
                     IsActive = true,
                     CreatedAt = DateTime.Now,
                     CreatedBy = sellerId
@@ -150,32 +150,32 @@ namespace TryNextPost.Infrastructure.Service
                     return response;
                 }
                 var existing = await _sellerKycRep.GetBySellerIdAsync(sellerId);
-                if (existing != null)
-                {
-                    switch (existing.KYCStatus)
-                    {
-                        case nameof(KycStatus.Verified):
-                            response.StatusCode = (int)ApiStatusCode.Conflict;
-                            response.Success = false;
-                            response.Data = null;
-                            response.Message = SystemMessage.AlreadyKycUpdated;
-                            return response;
+                //if (existing != null)
+                //{
+                //  /  switch (existing.KYCStatus)
+                //    {
+                //        case nameof(KycStatus.Verified):
+                //            response.StatusCode = (int)ApiStatusCode.Conflict;
+                //            response.Success = false;
+                //            response.Data = null;
+                //            response.Message = SystemMessage.AlreadyKycUpdated;
+                //            return response;
 
-                        case nameof(KycStatus.Pending):
-                            response.StatusCode = (int)ApiStatusCode.Conflict;
-                            response.Success = false;
-                            response.Data = null;
-                            response.Message = SystemMessage.KycPending;
-                            return response;
+                //        case nameof(KycStatus.Pending):
+                //            response.StatusCode = (int)ApiStatusCode.Conflict;
+                //            response.Success = false;
+                //            response.Data = null;
+                //            response.Message = SystemMessage.KycPending;
+                //            return response;
 
-                        case nameof(KycStatus.Reject):
-                            response.StatusCode = (int)ApiStatusCode.Conflict;
-                            response.Success = false;
-                            response.Data = null;
-                            response.Message = SystemMessage.RejectKyc;
-                            return response;
-                    }
-                }
+                //        case nameof(KycStatus.Reject):
+                //            response.StatusCode = (int)ApiStatusCode.Conflict;
+                //            response.Success = false;
+                //            response.Data = null;
+                //            response.Message = SystemMessage.RejectKyc;
+                //            return response;
+                //    }
+                //}
                 var mobileNo = data.PhoneNumber;
                 var cacheKey = $"phone_otp_{mobileNo}";
                 if (_cache.TryGetValue(cacheKey, out _))

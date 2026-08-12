@@ -128,6 +128,71 @@ namespace TryNextPost.Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("TryNextPost.Domain.Entities.AadhaarKYC", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AadharLast4")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DOB")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Gender")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ProviderName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ResponseCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("SellerKycId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TransactionId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("VerficationStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SellerKycId");
+
+                    b.ToTable("AadhaarKYCs");
+                });
+
             modelBuilder.Entity("TryNextPost.Domain.Entities.Address", b =>
                 {
                     b.Property<long>("AddressId")
@@ -209,6 +274,69 @@ namespace TryNextPost.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Addresses");
+                });
+
+            modelBuilder.Entity("TryNextPost.Domain.Entities.BankKYC", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccountHolderName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("AccountNumberMasked")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("AccountStatus")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("BankName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("BranchName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClientId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("IFSC")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ProviderName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ResponseCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("SellerKycId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SellerKycId");
+
+                    b.ToTable("BankKYCs");
                 });
 
             modelBuilder.Entity("TryNextPost.Domain.Entities.CODSettlement", b =>
@@ -1152,6 +1280,67 @@ namespace TryNextPost.Infrastructure.Migrations
                     b.ToTable("Otps");
                 });
 
+            modelBuilder.Entity("TryNextPost.Domain.Entities.PANKYC", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AadharVerified")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClientId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DOB")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool?>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("MaskedAadhar")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PanNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ProviderName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ResponseCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("SellerKycId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SellerKycId");
+
+                    b.ToTable("PANKYCs");
+                });
+
             modelBuilder.Entity("TryNextPost.Domain.Entities.Permission", b =>
                 {
                     b.Property<long>("PermissionId")
@@ -1766,7 +1955,7 @@ namespace TryNextPost.Infrastructure.Migrations
                     b.ToTable("SellerEmployees");
                 });
 
-            modelBuilder.Entity("TryNextPost.Domain.Entities.SellerKYC", b =>
+            modelBuilder.Entity("TryNextPost.Domain.Entities.SellerKYCDetails", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1774,17 +1963,11 @@ namespace TryNextPost.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("AadharLast4Digit")
+                    b.Property<string>("AadharKYCStatus")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("AadharReferenceId")
+                    b.Property<string>("BankKYCStatus")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("AadharVerified")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("AadharVerifiedOn")
-                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -1792,36 +1975,11 @@ namespace TryNextPost.Infrastructure.Migrations
                     b.Property<string>("CreatedBy")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("FailureCode")
-                        .HasColumnType("int");
-
-                    b.Property<string>("FailureReason")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<bool?>("IsActive")
                         .HasColumnType("bit");
 
-                    b.Property<string>("KYCStatus")
-                        .IsRequired()
+                    b.Property<string>("PanKYCStatus")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PanHolderName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PanNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PanVerfied")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("PanVerfiedOn")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Remark")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int?>("RetryCount")
-                        .HasColumnType("int");
 
                     b.Property<string>("SellerId")
                         .IsRequired()
@@ -1831,15 +1989,6 @@ namespace TryNextPost.Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("UpdatedBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("VerficationBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("VerificationProvider")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("VerificationReferenceId")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -2725,6 +2874,15 @@ namespace TryNextPost.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("TryNextPost.Domain.Entities.AadhaarKYC", b =>
+                {
+                    b.HasOne("TryNextPost.Domain.Entities.SellerKYCDetails", "SellerKyc")
+                        .WithMany()
+                        .HasForeignKey("SellerKycId");
+
+                    b.Navigation("SellerKyc");
+                });
+
             modelBuilder.Entity("TryNextPost.Domain.Entities.Address", b =>
                 {
                     b.HasOne("TryNextPost.Domain.Entities.CompanyInfo", "Company")
@@ -2737,6 +2895,15 @@ namespace TryNextPost.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("TryNextPost.Domain.Entities.BankKYC", b =>
+                {
+                    b.HasOne("TryNextPost.Domain.Entities.SellerKYCDetails", "SellerKyc")
+                        .WithMany()
+                        .HasForeignKey("SellerKycId");
+
+                    b.Navigation("SellerKyc");
                 });
 
             modelBuilder.Entity("TryNextPost.Domain.Entities.CODSettlement", b =>
@@ -2910,6 +3077,15 @@ namespace TryNextPost.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("TryNextPost.Domain.Entities.PANKYC", b =>
+                {
+                    b.HasOne("TryNextPost.Domain.Entities.SellerKYCDetails", "SellerKyc")
+                        .WithMany()
+                        .HasForeignKey("SellerKycId");
+
+                    b.Navigation("SellerKyc");
                 });
 
             modelBuilder.Entity("TryNextPost.Domain.Entities.PincodeZoneMapping", b =>
